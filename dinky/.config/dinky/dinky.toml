@@ -3,7 +3,7 @@
 # A key you leave out keeps the value shown here.
 # Every key and command: https://dinky.rodeo/configuration/
 
-start-at-login = true
+start-at-login = false
 workspaces = 6                          # across all displays, one native Space each
 default-layout = 'scrolling'            # used when an untiled workspace is manually tiled
 default-tiling = false                  # leave windows at their app-chosen size and position

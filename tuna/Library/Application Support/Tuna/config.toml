@@ -8,6 +8,18 @@ searchPriorities = []
         kind = 'none'
 
     [[catalogs.globalScopes]]
+    catalogIdentifier = 'ghostty.projects'
+
+        [catalogs.globalScopes.scope]
+        kind = 'all'
+
+    [[catalogs.globalScopes]]
+    catalogIdentifier = 'ghostty.windows'
+
+        [catalogs.globalScopes.scope]
+        kind = 'all'
+
+    [[catalogs.globalScopes]]
     catalogIdentifier = 'messages-2fa'
 
         [catalogs.globalScopes.scope]
@@ -221,10 +233,13 @@ searchPriorities = []
             'move-left',
             'move-right',
             'move-up',
+            'next-display',
             'next-space',
             'previous-space',
             'reasonable-size',
             'right-half',
+            'space-1',
+            'space-2',
             'top-left-quarter',
             'top-right-quarter',
             'windowManagement.browse'
@@ -236,6 +251,10 @@ searchPriorities = []
 
         [catalogs.globalScopes.scope]
         kind = 'none'
+
+    [[catalogs.sortOrders]]
+    catalogIdentifier = 'ghostty.windows'
+    sortOrder = 'name.asc'
 
     [[catalogs.sortOrders]]
     catalogIdentifier = 'tuna.clipboard'
@@ -829,6 +848,7 @@ id = 'AD0F2052-3FB2-4E4B-A73B-DA4DE123ED93'
 
 [settings]
 activationDoublePressTrigger = 'leftCommand'
+automaticallyShowResults = false
 comboModeDoublePressTrigger = 'leftCommand'
 comboModeModifierTrigger = 'rightCommand'
 comboModeTriggerType = 'doublePress'
@@ -837,6 +857,7 @@ dictationSpokenFormattingEnabled = true
 resultListNavigationBindings = 'macOSStandard'
 resultsRevealDelay = 0.5
 screenPreference = 'activeWindow'
+themeIdentifier = 'com.brnbw.tuna.themes.signal'
 
 [[catalogSettings]]
 catalogIdentifier = 'com.brnbw.tuna.plugins.emoji'
