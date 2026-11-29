@@ -1042,6 +1042,7 @@ Spaces are added around the operator when appropriate."
 
 (use-package! agent-shell
   :commands (agent-shell-pi-start-agent
+             agent-shell-prompt-compose
              agent-shell-send-region
              agent-shell-send-dwim
              agent-shell-send-current-file
@@ -1400,6 +1401,7 @@ Spaces are added around the operator when appropriate."
 
        (:prefix ("p" . "pi")
         :desc "Start pi agent"         "p" #'agent-shell-pi-start-agent
+        :desc "Compose prompt"         "c" #'agent-shell-prompt-compose
         :desc "Send region"            "r" #'agent-shell-send-region
         :desc "Send dwim"              "s" #'agent-shell-send-dwim
         :desc "Send current file"      "f" #'agent-shell-send-current-file
