@@ -5,7 +5,7 @@ function fzf_zoxide --description "Fuzzy-jump to a zoxide directory via fzf"
     set -l dir (zoxide query -ls \
         | fzf --no-sort --height=40% --reverse \
               --nth=2.. \
-              --preview 'eza --all --color=always --icons {2..}' \
+              --preview 'eza --all --color=always --icons=always -- {2..}' \
               --preview-window=right:50% \
         | string replace -r '^\s*\S+\s+' '')
     or return 0

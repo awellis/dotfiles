@@ -113,3 +113,8 @@
 ;; Stan (mc-stan.org): tree-sitter major mode for .stan / .stanfunctions,
 ;; using the same grammar as the nvim and helix configs in this repo.
 (package! stan-ts-mode)
+
+(package! typst-ts-mode
+  :recipe (:host codeberg :repo "meow_king/typst-ts-mode" :branch "main"))
+(package! typst-preview
+  :recipe (:host github :repo "havarddj/typst-preview.el"))

@@ -88,7 +88,10 @@
 (use-package! org-make-toc
   :hook (org-mode . org-make-toc-mode))
 
-(setq org-directory "~/Syncthing/org/")
+(setq org-directory
+      (if (eq system-type 'darwin)
+          "~/Library/Mobile Documents/com~apple~CloudDocs/Org/"
+        "~/Syncthing/org/"))
 
 (after! ox-html
   (setq org-html-head-include-default-style nil
@@ -1014,6 +1017,25 @@ Spaces are added around the operator when appropriate."
 (add-to-list 'auto-mode-alist
              '("[-_]functions\\.stan\\'" . stan-functions-ts-mode))
 
+(set-eglot-client! 'typst-ts-mode '("tinymist" "lsp"))
+
+(use-package! typst-ts-mode
+  :mode "\\.typ\\'"
+  :commands typst-ts-mc-install-grammar
+  :config
+  (add-hook 'typst-ts-mode-local-vars-hook
+            (lambda () (when (executable-find "tinymist") (lsp!)))))
+
+(use-package! typst-preview
+  :commands (typst-preview-mode typst-preview-send-position))
+
+(map! :after typst-ts-mode
+      :map typst-ts-mode-map
+      :localleader
+      (:prefix ("p" . "preview")
+       :desc "Toggle live preview" "p" #'typst-preview-mode
+       :desc "Jump to source position in preview" "j" #'typst-preview-send-position))
+
 ;; Claude Code IDE - MCP-based integration with bidirectional Emacs communication
 (use-package! claude-code-ide
   :config
@@ -1080,7 +1102,7 @@ Spaces are added around the operator when appropriate."
              agent-recall-reindex)
   :hook (agent-shell-mode . agent-recall-track-sessions)
   :custom
-  (agent-recall-search-paths '("~/GitHub" "~/work" "~/dotfiles" "~/Syncthing/org"))
+  (agent-recall-search-paths (list "~/GitHub" "~/work" "~/dotfiles" org-directory))
   (agent-recall-search-function 'consult-ripgrep)
   (agent-recall-browse-sort 'modified-desc))
 
@@ -1478,7 +1500,7 @@ Spaces are added around the operator when appropriate."
 ;; Citar - Citation management
 (after! citar
   ;; Set bibliography files
-  (setq citar-bibliography '("~/Syncthing/org/bibliography.bib"))
+  (setq citar-bibliography (list (expand-file-name "bibliography.bib" org-directory)))
 
   ;; Set default cite format
   (setq org-cite-global-bibliography citar-bibliography)
