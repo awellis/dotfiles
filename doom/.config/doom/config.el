@@ -1477,7 +1477,7 @@ Spaces are added around the operator when appropriate."
 
 ;; GitHub Copilot configuration
 (use-package! copilot
-  :hook (prog-mode . copilot-mode)
+  :commands (copilot-mode copilot-diagnose copilot-login)
   :bind (:map copilot-completion-map
               ("<tab>" . 'copilot-accept-completion)
               ("TAB" . 'copilot-accept-completion)

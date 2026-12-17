@@ -2039,12 +2039,12 @@ Yazi integration using the eee.el package with Ghostty terminal.
 
 ** Copilot
 
-GitHub Copilot integration for AI-powered code completion and suggestions.
+Toggle GitHub Copilot completions in the current buffer with =SPC k o t=.
 
 #+begin_src emacs-lisp
 ;; GitHub Copilot configuration
 (use-package! copilot
-  :hook (prog-mode . copilot-mode)
+  :commands (copilot-mode copilot-diagnose copilot-login)
   :bind (:map copilot-completion-map
               ("<tab>" . 'copilot-accept-completion)
               ("TAB" . 'copilot-accept-completion)
