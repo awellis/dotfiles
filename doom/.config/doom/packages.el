@@ -90,6 +90,7 @@
 ;; explicitly so straight doesn't rely on a stale local recipe cache.
 (package! let-completion :recipe (:host github :repo "gggion/let-completion.el"))
 (package! agent-shell :recipe (:host github :repo "xenodium/agent-shell"))
+(package! ob-agent-shell :recipe (:host github :repo "eddof13/ob-agent-shell"))
 (package! latex-to-svg-backend
   :recipe (:host github :repo "alberti42/latex-to-svg-backend"))
 (package! agent-shell-math-renderer

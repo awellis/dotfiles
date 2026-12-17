@@ -10,7 +10,6 @@
 :TOC:      :include all :ignore this
 :END:
 :CONTENTS:
-- [[#startup][Startup]]
 - [[#personal-information][Personal Information]]
 - [[#appearance][Appearance]]
   - [[#theme][Theme]]
@@ -29,6 +28,7 @@
   - [[#r-support][R Support]]
   - [[#python-support][Python Support]]
   - [[#julia-support][Julia Support]]
+  - [[#agent-shell-babel][Agent Shell Babel]]
   - [[#custom-link-types-and-macos-integration][Custom Link Types and macOS Integration]]
     - [[#overview][Overview]]
     - [[#usage-instructions][Usage Instructions]]
@@ -63,7 +63,6 @@
 - [[#spell-checking-configuration][Spell Checking Configuration]]
 :END:
 
-- [[#startup][Startup]]
 - [[#personal-information][Personal Information]]
 - [[#appearance][Appearance]]
   - [[#theme][Theme]]
@@ -82,6 +81,7 @@
   - [[#r-support][R Support]]
   - [[#python-support][Python Support]]
   - [[#julia-support][Julia Support]]
+  - [[#agent-shell-babel][Agent Shell Babel]]
   - [[#custom-link-types-and-macos-integration][Custom Link Types and macOS Integration]]
   - [[#autosave-configuration][Autosave Configuration]]
 - [[#programming-languages][Programming Languages]]
@@ -103,20 +103,6 @@
 - [[#auto-revert-configuration][Auto-revert Configuration]]
 - [[#window-management-fixes][Window Management Fixes]]
 - [[#spell-checking-configuration][Spell Checking Configuration]]
-
-* Startup
-
-Silence the harmless "Package cl is deprecated" notice. Doom tries to preload
-the obsolete =cl= compat library quietly (for =site-start=), but that early
-require runs before =cl='s directory is on =load-path=, so it silently fails
-and =cl= instead loads later — on first buffer, pulled in by some package —
-*outside* Doom's silencer, printing the notice after the startup benchmark.
-Preloading it quietly here (load-path is complete by now) makes that later
-load a no-op.
-
-#+begin_src emacs-lisp
-(quiet!! (require 'cl nil t))
-#+end_src
 
 * Personal Information
 
@@ -623,6 +609,24 @@ provided by Elan and discovered from the executable path.
   ;; Override lean4-mode's synchronous default before the package is loaded.
   ;; Otherwise project-root prompts can block macOS GUI startup in *Minibuf-1*.
   (setq lean4-mode-hook '(lsp-deferred)))
+#+end_src
+
+** Agent Shell Babel
+
+Run =agent-shell= source blocks with =C-c C-c= after starting pi with
+=SPC k p p=. The block goes to the active agent-shell session unless
+=:buffer= or =:session= directs it elsewhere.
+
+#+begin_src emacs-lisp
+(after! org
+  ;; An Emacs session started before `doom sync' may not see the package yet.
+  (when (require 'ob-agent-shell nil t)
+    (add-to-list 'org-babel-load-languages '(agent-shell . t))
+    (add-to-list 'org-src-lang-modes '("agent-shell" . text))
+    (setf (alist-get :eval org-babel-default-header-args:agent-shell) "never-export")
+    ;; Keep confirmation off for existing languages, but ask before sending prompts.
+    (setq org-confirm-babel-evaluate
+          (lambda (lang _body) (equal lang "agent-shell")))))
 #+end_src
 
 ** Custom Link Types and macOS Integration

@@ -1,5 +1,3 @@
-(quiet!! (require 'cl nil t))
-
 (setq user-full-name "Andrew Ellis"
       user-mail-address "andrewellis@pm.me")
 
@@ -361,6 +359,16 @@
   ;; Override lean4-mode's synchronous default before the package is loaded.
   ;; Otherwise project-root prompts can block macOS GUI startup in *Minibuf-1*.
   (setq lean4-mode-hook '(lsp-deferred)))
+
+(after! org
+  ;; An Emacs session started before `doom sync' may not see the package yet.
+  (when (require 'ob-agent-shell nil t)
+    (add-to-list 'org-babel-load-languages '(agent-shell . t))
+    (add-to-list 'org-src-lang-modes '("agent-shell" . text))
+    (setf (alist-get :eval org-babel-default-header-args:agent-shell) "never-export")
+    ;; Keep confirmation off for existing languages, but ask before sending prompts.
+    (setq org-confirm-babel-evaluate
+          (lambda (lang _body) (equal lang "agent-shell")))))
 
 ;; macOS-specific app integration
 (when (featurep :system 'macos)
