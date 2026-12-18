@@ -59,7 +59,6 @@
   :recipe (:host github
            :repo "leanprover-community/lean4-mode"
            :files ("*.el" "data")))
-(package! aider :recipe (:host github :repo "tninja/aider.el"))
 ;; First-class Quarto editing under active local development.  Keep
 ;; quarto-emacs installed as a Polymode fallback during migration.
 (package! quarto-ts-mode
