@@ -61,7 +61,7 @@ end
 # --- Aliases and abbreviations ---
 # radian R console
 function r
-    radian $argv
+    /Users/andrew/.cargo/bin/arf $argv
 end
 
 # yazi file manager: `y` is autoloaded from functions/y.fish (cd's to the

@@ -1,3 +1,4 @@
 function r
-    radian
+    /Users/andrew/.cargo/bin/arf
 end
+
